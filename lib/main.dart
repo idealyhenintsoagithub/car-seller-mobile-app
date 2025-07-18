@@ -1,6 +1,8 @@
+import 'package:ecommerce/brand/bloc/brand_bloc.dart';
 import 'package:ecommerce/cart/cart.dart';
 import 'package:ecommerce/config/router.dart';
 import 'package:ecommerce/product/bloc/product_bloc.dart';
+import 'package:ecommerce/repository/brand_repository.dart';
 import 'package:ecommerce/repository/cart_repository.dart';
 import 'package:ecommerce/repository/product_repository.dart';
 import 'package:flutter/material.dart';
@@ -15,6 +17,8 @@ class MyApp extends StatelessWidget {
 
   final ProductRepository productRepository = ProductRepository();
   final CartRepository cartRepository = CartRepository();
+  final BrandRepository brandRepository = BrandRepository();
+
   // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
@@ -30,6 +34,12 @@ class MyApp extends StatelessWidget {
           create:
               (_) =>
                   CartBloc(cartRepository: cartRepository)..add(CartStarted()),
+        ),
+        BlocProvider(
+          create:
+              (_) =>
+                  BrandBloc(brandRepository: brandRepository)
+                    ..add(BrandStarted()),
         ),
       ],
       child: MaterialApp.router(
@@ -50,7 +60,24 @@ class MyApp extends StatelessWidget {
           //
           // This works for code too, not just values: Most code changes can be
           // tested with just a hot reload.
-          colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
+          // colorScheme: ColorScheme.fromSeed(
+          //   seedColor: Colors.white,
+          //   primary: Colors.white,
+          //   surface: Color(0xFFF5F5F5),
+          // ),
+          colorScheme: ColorScheme(
+            brightness: Brightness.light,
+            primary: Color(0xFFFFFFFF),
+            onPrimary: Color(0xFF3C3C3C),
+            secondary: Color(0xFFF5F5F5),
+            onSecondary: Color(0xFF3C3C3C),
+            error: Color(0xFFff0000),
+            onError: Color(0xFFFFFFFF),
+            surface: Color(0xFFFFFFFF),
+            onSurface: Color(0xFF3C3C3C),
+            tertiary: Color.fromARGB(255, 119, 45, 255),
+            onTertiary: Color(0xFFFFFFFF),
+          ),
           textTheme: TextTheme(
             displayLarge: TextStyle(fontSize: 30, fontWeight: FontWeight.bold),
             displayMedium: TextStyle(fontSize: 24),

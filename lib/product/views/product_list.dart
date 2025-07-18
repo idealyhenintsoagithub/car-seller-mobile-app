@@ -37,7 +37,10 @@ class ProductList extends StatelessWidget {
                       margin: EdgeInsets.fromLTRB(0, 16.0, 16.0, 16.0),
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(8.0),
-                        color: Colors.grey[100],
+                        border: Border.all(
+                          color: Theme.of(context).colorScheme.secondary,
+                          width: 2.0,
+                        ),
                       ),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,

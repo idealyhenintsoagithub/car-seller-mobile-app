@@ -14,6 +14,7 @@ _Product _$ProductFromJson(Map<String, dynamic> json) => _Product(
   description: json['description'] as String,
   type: json['type'] as String,
   image: json['image'] as String,
+  brand: Brand.fromJson(json['brand'] as Map<String, dynamic>),
 );
 
 Map<String, dynamic> _$ProductToJson(_Product instance) => <String, dynamic>{
@@ -24,4 +25,5 @@ Map<String, dynamic> _$ProductToJson(_Product instance) => <String, dynamic>{
   'description': instance.description,
   'type': instance.type,
   'image': instance.image,
+  'brand': instance.brand,
 };

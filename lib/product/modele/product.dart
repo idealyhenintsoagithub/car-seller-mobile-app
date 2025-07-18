@@ -1,3 +1,4 @@
+import 'package:ecommerce/brand/modele/brand.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 part 'product.freezed.dart';
@@ -13,6 +14,7 @@ abstract class Product with _$Product {
     required String description,
     required String type,
     required String image,
+    required Brand brand,
   }) = _Product;
 
   factory Product.fromJson(Map<String, dynamic> json) =>

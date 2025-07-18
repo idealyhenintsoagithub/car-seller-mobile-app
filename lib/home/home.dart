@@ -54,7 +54,7 @@ class Home extends StatelessWidget {
                     "Let's get started",
                     style: Theme.of(context).textTheme.bodyMedium!.copyWith(
                       fontStyle: FontStyle.italic,
-                      color: Colors.white,
+                      color: Theme.of(context).colorScheme.tertiary,
                     ),
                   ),
                 ),

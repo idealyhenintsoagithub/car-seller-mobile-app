@@ -3,6 +3,7 @@ import 'dart:developer';
 import 'package:ecommerce/cart/views/cart_view.dart';
 import 'package:ecommerce/config/route.dart';
 import 'package:ecommerce/home/home.dart';
+import 'package:ecommerce/product/views/product_by_brand.dart';
 import 'package:ecommerce/product/views/product_view.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
@@ -49,7 +50,7 @@ final GoRouter router = GoRouter(
                         : Icons.home_outlined,
                     color:
                         state.matchedLocation == productRoute
-                            ? Theme.of(context).primaryColor
+                            ? Theme.of(context).colorScheme.tertiary
                             : null,
                   ),
                 ),
@@ -63,7 +64,7 @@ final GoRouter router = GoRouter(
                         : Icons.shopping_bag_outlined,
                     color:
                         state.matchedLocation == cartRoute
-                            ? Theme.of(context).primaryColor
+                            ? Theme.of(context).colorScheme.tertiary
                             : null,
                   ),
                 ),
@@ -92,6 +93,11 @@ final GoRouter router = GoRouter(
           path: cartRoute,
           name: cartRouteName,
           builder: (context, state) => CartView(),
+        ),
+        GoRoute(
+          path: productByBrandRoute,
+          name: productByBrandName,
+          builder: (context, state) => ProductByBrand(),
         ),
       ],
     ),

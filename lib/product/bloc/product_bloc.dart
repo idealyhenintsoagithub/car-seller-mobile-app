@@ -10,11 +10,26 @@ part 'product_events.dart';
 class ProductBloc extends Bloc<ProductEvent, ProductState> {
   ProductBloc({required this.productRepository}) : super(ProductLoading()) {
     on<ProductStarted>(_onStared);
+    on<ProductByBrandStarted>(_onProductByBrandStarted);
   }
 
   ProductRepository productRepository;
 
   Future<void> _onStared(ProductEvent event, Emitter<ProductState> emit) async {
+    emit(ProductLoading());
+
+    try {
+      final products = await productRepository.loadProducts();
+      emit(ProductLoaded(products));
+    } catch (e) {
+      emit(ProductFailure());
+    }
+  }
+
+  Future _onProductByBrandStarted(
+    ProductEvent event,
+    Emitter<ProductState> emit,
+  ) async {
     emit(ProductLoading());
 
     try {

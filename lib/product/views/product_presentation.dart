@@ -15,41 +15,40 @@ class ProductPresentation extends StatelessWidget {
           child: ListView(
             scrollDirection: Axis.horizontal,
             children: [
-              Container(
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(16.0),
-                  color: Colors.grey[300],
+              Card(
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(16),
                 ),
-                margin: EdgeInsets.all(8.0),
-                padding: EdgeInsets.all(8.0),
+                clipBehavior: Clip.antiAlias, // Ensures the image is
                 child: Image(
-                  image: AssetImage('images/acura.png'),
+                  image: AssetImage('images/725x408-Grand-Cherokee.jpg'),
                   height: 200,
                   width: constraint.maxWidth - 16,
+                  fit: BoxFit.cover,
                 ),
               ),
-              Container(
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(16.0),
-                  color: Colors.grey[300],
+              Card(
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(16),
                 ),
-                margin: EdgeInsets.all(8.0),
+                clipBehavior: Clip.antiAlias, // Ensures the image is
                 child: Image(
-                  image: AssetImage('images/bmw_PNG99568.png'),
+                  image: AssetImage('images/Toyota-GR86.jpeg'),
                   height: 200,
                   width: constraint.maxWidth - 16,
+                  fit: BoxFit.cover,
                 ),
               ),
-              Container(
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(16.0),
-                  color: Colors.grey[300],
+              Card(
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(16),
                 ),
-                margin: EdgeInsets.all(8.0),
+                clipBehavior: Clip.antiAlias, // Ensures the image is
                 child: Image(
-                  image: AssetImage('images/bmw_PNG995677.png'),
+                  image: AssetImage('images/060-ford-ranger-raptor.webp'),
                   height: 200,
                   width: constraint.maxWidth - 16,
+                  fit: BoxFit.cover,
                 ),
               ),
             ],
