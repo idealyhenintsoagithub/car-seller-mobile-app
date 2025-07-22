@@ -13,7 +13,7 @@ class BrandView extends StatelessWidget {
         return switch (state) {
           BrandLoading() => Center(child: CircularProgressIndicator()),
           BrandLoaded() => BrandList(brands: state.allBrands),
-          BrandError() => Text('Cart errors'),
+          BrandError() => Text('Brand loading errors'),
         };
       },
     );

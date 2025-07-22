@@ -20,9 +20,7 @@ class BrandBloc extends Bloc<BrandEvent, BrandState> {
     Emitter<BrandState> emit,
   ) async {
     try {
-      print('Loading brand...');
       final List<Brand> brands = await brandRepository.loadCarBrand();
-      inspect(brands);
       emit(BrandLoaded(brands));
     } catch (e) {
       emit(BrandError());

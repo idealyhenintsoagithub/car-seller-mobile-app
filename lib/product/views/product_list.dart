@@ -21,6 +21,13 @@ class ProductList extends StatelessWidget {
             )
             .toList();
 
+    if (products.isEmpty) {
+      return SizedBox(
+        height: MediaQuery.of(context).size.height / 2,
+        child: Text('No product found for brand'),
+      );
+    }
+
     return ListView.builder(
       shrinkWrap: true,
       physics: NeverScrollableScrollPhysics(),
@@ -99,7 +106,7 @@ class ProductList extends StatelessWidget {
             ),
             SizedBox(
               width: MediaQuery.of(context).size.width,
-              height: MediaQuery.of(context).size.width / 1.3,
+              height: MediaQuery.of(context).size.width / 1,
               child: ListView(
                 scrollDirection: Axis.horizontal,
                 children: [...carDetail],

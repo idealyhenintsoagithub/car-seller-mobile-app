@@ -6,4 +6,8 @@ final class ProductStarted extends ProductEvent {}
 
 final class ProductAddEvent extends ProductEvent {}
 
-final class ProductByBrandStarted extends ProductEvent {}
+final class LoadProductByBrandEvent extends ProductEvent {
+  final String brandName;
+
+  LoadProductByBrandEvent(this.brandName);
+}

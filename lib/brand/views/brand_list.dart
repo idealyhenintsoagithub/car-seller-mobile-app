@@ -1,8 +1,7 @@
-import 'dart:developer';
-
 import 'package:ecommerce/brand/modele/brand.dart';
+import 'package:ecommerce/product/product.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:image_network/image_network.dart';
 
 class BrandList extends StatelessWidget {
@@ -12,31 +11,38 @@ class BrandList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    inspect(brands);
-
     List<Widget> brandsWidget =
         brands
             .map(
-              (Brand brand) => Container(
-                decoration: BoxDecoration(
-                  border: Border.all(
-                    color: Theme.of(context).colorScheme.secondary,
-                    width: 2,
+              (Brand brand) => GestureDetector(
+                onTap: () {
+                  context.read<ProductBloc>().add(
+                    LoadProductByBrandEvent(brand.name),
+                  );
+                },
+                child: Container(
+                  decoration: BoxDecoration(
+                    border: Border.all(
+                      color: Theme.of(context).colorScheme.secondary,
+                      width: 2,
+                    ),
+                    borderRadius: BorderRadius.circular(8.0),
                   ),
-                  borderRadius: BorderRadius.circular(8.0),
-                ),
-                margin: EdgeInsets.all(8.0),
-                padding: EdgeInsets.all(8.0),
-                child: SizedBox(
-                  width: 50,
-                  height: 50,
-                  child: ImageNetwork(
-                    image:
-                        'http://localhost:8001/images/logos/original/${brand.logo}',
+                  margin: EdgeInsets.all(8.0),
+                  padding: EdgeInsets.all(8.0),
+                  child: SizedBox(
                     width: 50,
                     height: 50,
-                    fitAndroidIos: BoxFit.contain,
-                    fitWeb: BoxFitWeb.contain,
+                    child: IgnorePointer(
+                      child: ImageNetwork(
+                        image:
+                            'http://localhost:8001/images/logos/original/${brand.logo}',
+                        width: 50,
+                        height: 50,
+                        fitAndroidIos: BoxFit.contain,
+                        fitWeb: BoxFitWeb.contain,
+                      ),
+                    ),
                   ),
                 ),
               ),

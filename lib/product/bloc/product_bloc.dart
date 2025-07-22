@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:ecommerce/product/modele/product.dart';
 import 'package:ecommerce/repository/product_repository.dart';
 import 'package:flutter/material.dart';
@@ -10,7 +12,7 @@ part 'product_events.dart';
 class ProductBloc extends Bloc<ProductEvent, ProductState> {
   ProductBloc({required this.productRepository}) : super(ProductLoading()) {
     on<ProductStarted>(_onStared);
-    on<ProductByBrandStarted>(_onProductByBrandStarted);
+    on<LoadProductByBrandEvent>(_onLoadProductByBrand);
   }
 
   ProductRepository productRepository;
@@ -22,18 +24,21 @@ class ProductBloc extends Bloc<ProductEvent, ProductState> {
       final products = await productRepository.loadProducts();
       emit(ProductLoaded(products));
     } catch (e) {
+      inspect(e);
       emit(ProductFailure());
     }
   }
 
-  Future _onProductByBrandStarted(
-    ProductEvent event,
+  Future _onLoadProductByBrand(
+    LoadProductByBrandEvent event,
     Emitter<ProductState> emit,
   ) async {
     emit(ProductLoading());
 
     try {
-      final products = await productRepository.loadProducts();
+      final products = await productRepository.loadProductByBrand(
+        event.brandName,
+      );
       emit(ProductLoaded(products));
     } catch (e) {
       emit(ProductFailure());
