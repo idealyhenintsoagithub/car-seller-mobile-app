@@ -29,4 +29,17 @@ class ProductRepository {
 
     return data.map((e) => Product.fromJson(e)).toList();
   }
+
+  Future<Product> getProductDetails(String productId) async {
+    final response = await getManyData(
+      'http://localhost:8001/api/products/$productId',
+    );
+    final Map<String, dynamic> data = jsonDecode(response.body);
+
+    try {
+      return Product.fromJson(data);
+    } catch (e) {
+      throw Exception('No product found');
+    }
+  }
 }

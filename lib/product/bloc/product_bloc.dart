@@ -13,6 +13,7 @@ class ProductBloc extends Bloc<ProductEvent, ProductState> {
   ProductBloc({required this.productRepository}) : super(ProductLoading()) {
     on<ProductStarted>(_onStared);
     on<LoadProductByBrandEvent>(_onLoadProductByBrand);
+    on<GetProductDetailsEvent>(_getProductDetails);
   }
 
   ProductRepository productRepository;
@@ -29,7 +30,7 @@ class ProductBloc extends Bloc<ProductEvent, ProductState> {
     }
   }
 
-  Future _onLoadProductByBrand(
+  Future<void> _onLoadProductByBrand(
     LoadProductByBrandEvent event,
     Emitter<ProductState> emit,
   ) async {
@@ -40,6 +41,23 @@ class ProductBloc extends Bloc<ProductEvent, ProductState> {
         event.brandName,
       );
       emit(ProductLoaded(products));
+    } catch (e) {
+      emit(ProductFailure());
+    }
+  }
+
+  Future<void> _getProductDetails(
+    GetProductDetailsEvent event,
+    Emitter<ProductState> emit,
+  ) async {
+    emit(ProductLoading());
+
+    try {
+      final product = await productRepository.getProductDetails(
+        event.productId,
+      );
+
+      emit(ProductLoaded([product]));
     } catch (e) {
       emit(ProductFailure());
     }

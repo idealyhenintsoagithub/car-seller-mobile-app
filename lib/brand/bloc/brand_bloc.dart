@@ -9,13 +9,17 @@ part 'brand_event.dart';
 part 'brand_state.dart';
 
 class BrandBloc extends Bloc<BrandEvent, BrandState> {
+  int _currentPage = 1;
+  bool _isFetching = false;
+
   BrandBloc({required this.brandRepository}) : super(BrandLoading()) {
-    on<BrandStarted>(onBrandStarted);
+    on<BrandStarted>(_onBrandStarted);
+    on<GetAllBrandsEvent>(_onGetAllBrands);
   }
 
   final BrandRepository brandRepository;
 
-  Future<void> onBrandStarted(
+  Future<void> _onBrandStarted(
     BrandEvent event,
     Emitter<BrandState> emit,
   ) async {
@@ -25,6 +29,28 @@ class BrandBloc extends Bloc<BrandEvent, BrandState> {
     } catch (e) {
       emit(BrandError());
     }
+  }
+
+  Future<void> _onGetAllBrands(
+    GetAllBrandsEvent event,
+    Emitter<BrandState> emit,
+  ) async {
+    if (_isFetching || state is! BrandLoaded) return;
+
+    _isFetching = true;
+    final currentState = state as BrandLoaded;
+    try {
+      final List<Brand> brands = await brandRepository.getAllBrands(
+        _currentPage.toString(),
+      );
+      final allBrands = [...currentState.allBrands, ...brands];
+      emit(BrandLoaded(allBrands, hasMore: brands.length > 40));
+      _currentPage++;
+    } catch (e) {
+      emit(BrandError());
+    }
+
+    _isFetching = false;
   }
 
   @override

@@ -1,6 +1,9 @@
+import 'package:ecommerce/config/route.dart';
 import 'package:ecommerce/product/product.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 import 'package:image_network/image_network.dart';
 
 class ProductList extends StatelessWidget {
@@ -34,62 +37,77 @@ class ProductList extends StatelessWidget {
       itemCount: productFiltered.length,
       itemBuilder: (context, index) {
         final item = productFiltered[index];
-        final List<Product> cars = item['cars'];
+        final List<Product> products = item['cars'];
         final List<Widget> carDetail =
-            cars
+            products
                 .map(
-                  (car) => SizedBox(
-                    width: MediaQuery.of(context).size.width / 1.3,
-                    child: Container(
-                      margin: EdgeInsets.fromLTRB(0, 16.0, 16.0, 16.0),
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(8.0),
-                        border: Border.all(
-                          color: Theme.of(context).colorScheme.secondary,
-                          width: 2.0,
+                  (product) => GestureDetector(
+                    onTap: () {
+                      context.go(
+                        productDetailsRoute.replaceAll(
+                          ':productId',
+                          product.id.toString(),
                         ),
-                      ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          LayoutBuilder(
-                            builder: (context, constraint) {
-                              return ImageNetwork(
-                                image:
-                                    'http://localhost:8001/images/products/${car.image}',
-                                height: 120,
-                                width: constraint.maxWidth,
-                                borderRadius: BorderRadius.circular(8.0),
-                              );
-                            },
+                      );
+                    },
+                    child: SizedBox(
+                      width: MediaQuery.of(context).size.width / 1.3,
+                      child: Container(
+                        margin: EdgeInsets.fromLTRB(0, 16.0, 16.0, 16.0),
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(8.0),
+                          border: Border.all(
+                            color: Theme.of(context).colorScheme.outline,
+                            width: 1.0,
                           ),
-                          Padding(
-                            padding: const EdgeInsets.all(8.0),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Padding(
-                                  padding: const EdgeInsets.only(bottom: 4.0),
-                                  child: Text(
-                                    car.title,
-                                    style: Theme.of(context)
-                                        .textTheme
-                                        .bodySmall!
-                                        .copyWith(fontWeight: FontWeight.bold),
+                        ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            LayoutBuilder(
+                              builder: (context, constraint) {
+                                return IgnorePointer(
+                                  child: ImageNetwork(
+                                    image:
+                                        'http://localhost:8001/images/products/${product.image}',
+                                    height: 120,
+                                    width: constraint.maxWidth,
+                                    borderRadius: BorderRadius.circular(8.0),
                                   ),
-                                ),
-                                Text(
-                                  car.description,
-                                  style: Theme.of(context).textTheme.bodySmall,
-                                ),
-                                Text(
-                                  car.priceTtc.toString(),
-                                  style: Theme.of(context).textTheme.bodySmall,
-                                ),
-                              ],
+                                );
+                              },
                             ),
-                          ),
-                        ],
+                            Padding(
+                              padding: const EdgeInsets.all(8.0),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Padding(
+                                    padding: const EdgeInsets.only(bottom: 4.0),
+                                    child: Text(
+                                      product.title,
+                                      style: Theme.of(
+                                        context,
+                                      ).textTheme.bodySmall!.copyWith(
+                                        fontWeight: FontWeight.bold,
+                                      ),
+                                    ),
+                                  ),
+                                  Text(
+                                    product.description,
+                                    style:
+                                        Theme.of(context).textTheme.bodySmall,
+                                  ),
+                                  Text(
+                                    product.priceTtc.toString(),
+                                    style:
+                                        Theme.of(context).textTheme.bodySmall,
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ],
+                        ),
                       ),
                     ),
                   ),

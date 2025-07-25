@@ -11,8 +11,9 @@ final class BrandLoading extends BrandState {
 }
 
 final class BrandLoaded extends BrandState {
-  const BrandLoaded(this.brands);
+  const BrandLoaded(this.brands, {this.hasMore = true});
 
+  final bool hasMore;
   final List<Brand> brands;
 
   List<Brand> get allBrands => brands;

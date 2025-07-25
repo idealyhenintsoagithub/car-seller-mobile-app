@@ -11,3 +11,9 @@ final class LoadProductByBrandEvent extends ProductEvent {
 
   LoadProductByBrandEvent(this.brandName);
 }
+
+final class GetProductDetailsEvent extends ProductEvent {
+  final String productId;
+
+  GetProductDetailsEvent(this.productId);
+}
