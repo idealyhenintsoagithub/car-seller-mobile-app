@@ -1,8 +1,11 @@
 import 'dart:developer';
 
+import 'package:ecommerce/account/views/account_view.dart';
+import 'package:ecommerce/brand/views/brand_products.dart';
 import 'package:ecommerce/brand/views/brands_list.dart';
 import 'package:ecommerce/cart/views/cart_view.dart';
 import 'package:ecommerce/config/route.dart';
+import 'package:ecommerce/favoris/views/favoris_view.dart';
 import 'package:ecommerce/home/home.dart';
 import 'package:ecommerce/product/views/product_by_brand.dart';
 import 'package:ecommerce/product/views/product_details.dart';
@@ -17,12 +20,12 @@ ButtonStyle getButtonStyle(
 ) {
   return ButtonStyle(
     backgroundColor: WidgetStatePropertyAll<Color>(
-      state.matchedLocation == routeToCheck
+      state.matchedLocation.split('/')[1] == routeToCheck.split('/')[1]
           ? Theme.of(context).colorScheme.tertiary
           : Theme.of(context).colorScheme.primary,
     ),
     iconColor: WidgetStatePropertyAll<Color>(
-      state.matchedLocation == routeToCheck
+      state.matchedLocation.split('/')[1] == routeToCheck.split('/')[1]
           ? Theme.of(context).colorScheme.primary
           : Theme.of(context).colorScheme.onPrimary,
     ),
@@ -77,16 +80,20 @@ final GoRouter router = GoRouter(
                 Padding(
                   padding: const EdgeInsets.all(4.0),
                   child: IconButton(
-                    style: getButtonStyle(state, context, ''),
-                    onPressed: () {},
+                    style: getButtonStyle(state, context, favorisRoute),
+                    onPressed: () {
+                      context.go(favorisRoute);
+                    },
                     icon: Icon(Icons.favorite_outline),
                   ),
                 ),
                 Padding(
                   padding: const EdgeInsets.all(4.0),
                   child: IconButton(
-                    style: getButtonStyle(state, context, ''),
-                    onPressed: () {},
+                    style: getButtonStyle(state, context, accountRoute),
+                    onPressed: () {
+                      context.go(accountRoute);
+                    },
                     icon: Icon(Icons.account_circle_outlined),
                   ),
                 ),
@@ -122,6 +129,29 @@ final GoRouter router = GoRouter(
           name: brandsRouteName,
           builder: (context, state) {
             return BrandsList();
+          },
+        ),
+        GoRoute(
+          path: favorisRoute,
+          name: favorisRouteName,
+          builder: (context, state) {
+            return FavorisView();
+          },
+        ),
+        GoRoute(
+          path: accountRoute,
+          name: accountRouteName,
+          builder: (context, state) {
+            return AccountView();
+          },
+        ),
+        GoRoute(
+          path: brandProductRoute,
+          name: brandProductsRouteName,
+          builder: (context, state) {
+            return BrandProducts(
+              brand: state.pathParameters['brandName'] ?? '',
+            );
           },
         ),
       ],

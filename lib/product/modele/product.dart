@@ -9,11 +9,10 @@ abstract class Product with _$Product {
   const factory Product({
     required int id,
     required String title,
-    required String gender,
-    required int priceTtc,
     required String description,
-    required String type,
+    required int priceTtc,
     required String image,
+    required String gender,
     required Brand brand,
   }) = _Product;
 

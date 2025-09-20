@@ -74,7 +74,11 @@ class _ProductViewState extends State<ProductView> {
             buildWhen: (previous, current) => current is ProductLoaded,
             builder: (context, state) {
               if (state is ProductLoading) {
-                return Center(child: CircularProgressIndicator());
+                return Center(
+                  child: CircularProgressIndicator(
+                    color: Theme.of(context).colorScheme.tertiary,
+                  ),
+                );
               }
 
               if (state is ProductLoaded) {

@@ -43,8 +43,9 @@ class BrandBloc extends Bloc<BrandEvent, BrandState> {
       final List<Brand> brands = await brandRepository.getAllBrands(
         _currentPage.toString(),
       );
+      inspect(brands);
       final allBrands = [...currentState.allBrands, ...brands];
-      emit(BrandLoaded(allBrands, hasMore: brands.length > 40));
+      emit(BrandLoaded(allBrands, hasMore: brands.length >= 40));
       _currentPage++;
     } catch (e) {
       emit(BrandError());
